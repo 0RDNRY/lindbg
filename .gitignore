@@ -1,1 +1,44 @@
+# Build directories
 build/
+cmake-build-*/
+
+# CMake
+CMakeCache.txt
+CMakeFiles/
+compile_commands.json
+cmake_install.cmake
+CTestTestfile.cmake
+Makefile
+
+# Ninja
+.ninja_deps
+.ninja_log
+build.ninja
+
+# Object files
+*.o
+*.obj
+
+# Executables
+lindbg
+hello
+variable
+unwinding
+
+# Debug symbols
+*.pdb
+
+# Editors
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local cache
+.cache/
+
+# Vim
+*.swp
+*.swo

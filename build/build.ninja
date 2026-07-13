@@ -44,44 +44,19 @@ cmake_ninja_workdir = /home/anider/Projects/lindbg/build/
 
 build cmake_object_order_depends_target_lindbg: phony || .
 
-build CMakeFiles/lindbg.dir/src/main.cpp.o: CXX_COMPILER__lindbg_unscanned_ /home/anider/Projects/lindbg/src/main.cpp || cmake_object_order_depends_target_lindbg
-  DEP_FILE = CMakeFiles/lindbg.dir/src/main.cpp.o.d
+build CMakeFiles/lindbg.dir/src/lindbg.cpp.o: CXX_COMPILER__lindbg_unscanned_ /home/anider/Projects/lindbg/src/lindbg.cpp || cmake_object_order_depends_target_lindbg
+  DEP_FILE = CMakeFiles/lindbg.dir/src/lindbg.cpp.o.d
   FLAGS = -std=c++20
-  INCLUDES = -I/home/anider/Projects/lindbg/include
+  INCLUDES = -I/home/anider/Projects/lindbg/include -I/home/anider/Projects/lindbg/third_party/libelfin -I/home/anider/Projects/lindbg/third_party/linenoise
   OBJECT_DIR = CMakeFiles/lindbg.dir
   OBJECT_FILE_DIR = CMakeFiles/lindbg.dir/src
   TARGET_SUPPORT_DIR = CMakeFiles/lindbg.dir
 
-build CMakeFiles/lindbg.dir/src/debugger.cpp.o: CXX_COMPILER__lindbg_unscanned_ /home/anider/Projects/lindbg/src/debugger.cpp || cmake_object_order_depends_target_lindbg
-  DEP_FILE = CMakeFiles/lindbg.dir/src/debugger.cpp.o.d
-  FLAGS = -std=c++20
-  INCLUDES = -I/home/anider/Projects/lindbg/include
+build CMakeFiles/lindbg.dir/third_party/linenoise/linenoise.c.o: C_COMPILER__lindbg_unscanned_ /home/anider/Projects/lindbg/third_party/linenoise/linenoise.c || cmake_object_order_depends_target_lindbg
+  DEP_FILE = CMakeFiles/lindbg.dir/third_party/linenoise/linenoise.c.o.d
+  INCLUDES = -I/home/anider/Projects/lindbg/include -I/home/anider/Projects/lindbg/third_party/libelfin -I/home/anider/Projects/lindbg/third_party/linenoise
   OBJECT_DIR = CMakeFiles/lindbg.dir
-  OBJECT_FILE_DIR = CMakeFiles/lindbg.dir/src
-  TARGET_SUPPORT_DIR = CMakeFiles/lindbg.dir
-
-build CMakeFiles/lindbg.dir/src/breakpoint.cpp.o: CXX_COMPILER__lindbg_unscanned_ /home/anider/Projects/lindbg/src/breakpoint.cpp || cmake_object_order_depends_target_lindbg
-  DEP_FILE = CMakeFiles/lindbg.dir/src/breakpoint.cpp.o.d
-  FLAGS = -std=c++20
-  INCLUDES = -I/home/anider/Projects/lindbg/include
-  OBJECT_DIR = CMakeFiles/lindbg.dir
-  OBJECT_FILE_DIR = CMakeFiles/lindbg.dir/src
-  TARGET_SUPPORT_DIR = CMakeFiles/lindbg.dir
-
-build CMakeFiles/lindbg.dir/src/command.cpp.o: CXX_COMPILER__lindbg_unscanned_ /home/anider/Projects/lindbg/src/command.cpp || cmake_object_order_depends_target_lindbg
-  DEP_FILE = CMakeFiles/lindbg.dir/src/command.cpp.o.d
-  FLAGS = -std=c++20
-  INCLUDES = -I/home/anider/Projects/lindbg/include
-  OBJECT_DIR = CMakeFiles/lindbg.dir
-  OBJECT_FILE_DIR = CMakeFiles/lindbg.dir/src
-  TARGET_SUPPORT_DIR = CMakeFiles/lindbg.dir
-
-build CMakeFiles/lindbg.dir/src/registers.cpp.o: CXX_COMPILER__lindbg_unscanned_ /home/anider/Projects/lindbg/src/registers.cpp || cmake_object_order_depends_target_lindbg
-  DEP_FILE = CMakeFiles/lindbg.dir/src/registers.cpp.o.d
-  FLAGS = -std=c++20
-  INCLUDES = -I/home/anider/Projects/lindbg/include
-  OBJECT_DIR = CMakeFiles/lindbg.dir
-  OBJECT_FILE_DIR = CMakeFiles/lindbg.dir/src
+  OBJECT_FILE_DIR = CMakeFiles/lindbg.dir/third_party/linenoise
   TARGET_SUPPORT_DIR = CMakeFiles/lindbg.dir
 
 
@@ -92,7 +67,7 @@ build CMakeFiles/lindbg.dir/src/registers.cpp.o: CXX_COMPILER__lindbg_unscanned_
 #############################################
 # Link the executable lindbg
 
-build lindbg: CXX_EXECUTABLE_LINKER__lindbg_ CMakeFiles/lindbg.dir/src/main.cpp.o CMakeFiles/lindbg.dir/src/debugger.cpp.o CMakeFiles/lindbg.dir/src/breakpoint.cpp.o CMakeFiles/lindbg.dir/src/command.cpp.o CMakeFiles/lindbg.dir/src/registers.cpp.o
+build lindbg: CXX_EXECUTABLE_LINKER__lindbg_ CMakeFiles/lindbg.dir/src/lindbg.cpp.o CMakeFiles/lindbg.dir/third_party/linenoise/linenoise.c.o
   DEP_FILE = CMakeFiles/lindbg.dir/link.d
   LINK_FLAGS = -Wl,--dependency-file=CMakeFiles/lindbg.dir/link.d
   OBJECT_DIR = CMakeFiles/lindbg.dir
@@ -113,7 +88,8 @@ build cmake_object_order_depends_target_hello: phony || .
 
 build CMakeFiles/hello.dir/examples/hello.cpp.o: CXX_COMPILER__hello_unscanned_ /home/anider/Projects/lindbg/examples/hello.cpp || cmake_object_order_depends_target_hello
   DEP_FILE = CMakeFiles/hello.dir/examples/hello.cpp.o.d
-  FLAGS = -std=c++20
+  FLAGS = -std=c++20 -g -O0
+  INCLUDES = -I/home/anider/Projects/lindbg/include -I/home/anider/Projects/lindbg/third_party/libelfin -I/home/anider/Projects/lindbg/third_party/linenoise
   OBJECT_DIR = CMakeFiles/hello.dir
   OBJECT_FILE_DIR = CMakeFiles/hello.dir/examples
   TARGET_SUPPORT_DIR = CMakeFiles/hello.dir
@@ -135,6 +111,76 @@ build hello: CXX_EXECUTABLE_LINKER__hello_ CMakeFiles/hello.dir/examples/hello.c
   TARGET_FILE = hello
   TARGET_PDB = hello.dbg
   TARGET_SUPPORT_DIR = CMakeFiles/hello.dir
+
+# =============================================================================
+# Object build statements for EXECUTABLE target variable
+
+
+#############################################
+# Order-only phony target for variable
+
+build cmake_object_order_depends_target_variable: phony || .
+
+build CMakeFiles/variable.dir/examples/variable.cpp.o: CXX_COMPILER__variable_unscanned_ /home/anider/Projects/lindbg/examples/variable.cpp || cmake_object_order_depends_target_variable
+  DEP_FILE = CMakeFiles/variable.dir/examples/variable.cpp.o.d
+  FLAGS = -std=c++20 -gdwarf-2 -O0
+  INCLUDES = -I/home/anider/Projects/lindbg/include -I/home/anider/Projects/lindbg/third_party/libelfin -I/home/anider/Projects/lindbg/third_party/linenoise
+  OBJECT_DIR = CMakeFiles/variable.dir
+  OBJECT_FILE_DIR = CMakeFiles/variable.dir/examples
+  TARGET_SUPPORT_DIR = CMakeFiles/variable.dir
+
+
+# =============================================================================
+# Link build statements for EXECUTABLE target variable
+
+
+#############################################
+# Link the executable variable
+
+build variable: CXX_EXECUTABLE_LINKER__variable_ CMakeFiles/variable.dir/examples/variable.cpp.o
+  DEP_FILE = CMakeFiles/variable.dir/link.d
+  LINK_FLAGS = -Wl,--dependency-file=CMakeFiles/variable.dir/link.d
+  OBJECT_DIR = CMakeFiles/variable.dir
+  POST_BUILD = :
+  PRE_LINK = :
+  TARGET_FILE = variable
+  TARGET_PDB = variable.dbg
+  TARGET_SUPPORT_DIR = CMakeFiles/variable.dir
+
+# =============================================================================
+# Object build statements for EXECUTABLE target unwinding
+
+
+#############################################
+# Order-only phony target for unwinding
+
+build cmake_object_order_depends_target_unwinding: phony || .
+
+build CMakeFiles/unwinding.dir/examples/stack_unwinding.cpp.o: CXX_COMPILER__unwinding_unscanned_ /home/anider/Projects/lindbg/examples/stack_unwinding.cpp || cmake_object_order_depends_target_unwinding
+  DEP_FILE = CMakeFiles/unwinding.dir/examples/stack_unwinding.cpp.o.d
+  FLAGS = -std=c++20 -g -O0
+  INCLUDES = -I/home/anider/Projects/lindbg/include -I/home/anider/Projects/lindbg/third_party/libelfin -I/home/anider/Projects/lindbg/third_party/linenoise
+  OBJECT_DIR = CMakeFiles/unwinding.dir
+  OBJECT_FILE_DIR = CMakeFiles/unwinding.dir/examples
+  TARGET_SUPPORT_DIR = CMakeFiles/unwinding.dir
+
+
+# =============================================================================
+# Link build statements for EXECUTABLE target unwinding
+
+
+#############################################
+# Link the executable unwinding
+
+build unwinding: CXX_EXECUTABLE_LINKER__unwinding_ CMakeFiles/unwinding.dir/examples/stack_unwinding.cpp.o
+  DEP_FILE = CMakeFiles/unwinding.dir/link.d
+  LINK_FLAGS = -Wl,--dependency-file=CMakeFiles/unwinding.dir/link.d
+  OBJECT_DIR = CMakeFiles/unwinding.dir
+  POST_BUILD = :
+  PRE_LINK = :
+  TARGET_FILE = unwinding
+  TARGET_PDB = unwinding.dbg
+  TARGET_SUPPORT_DIR = CMakeFiles/unwinding.dir
 
 
 #############################################
@@ -171,7 +217,7 @@ build rebuild_cache: phony CMakeFiles/rebuild_cache.util
 #############################################
 # Folder: /home/anider/Projects/lindbg/build
 
-build all: phony lindbg hello
+build all: phony lindbg hello variable unwinding
 
 # =============================================================================
 # Built-in targets
@@ -180,14 +226,14 @@ build all: phony lindbg hello
 #############################################
 # Re-run CMake if any of its inputs changed.
 
-build build.ninja /home/anider/Projects/lindbg/build/cmake_install.cmake: RERUN_CMAKE | /home/anider/Projects/lindbg/CMakeLists.txt /usr/share/cmake-4.3/Modules/CMakeCXXInformation.cmake /usr/share/cmake-4.3/Modules/CMakeCommonLanguageInclude.cmake /usr/share/cmake-4.3/Modules/CMakeGenericSystem.cmake /usr/share/cmake-4.3/Modules/CMakeInitializeConfigs.cmake /usr/share/cmake-4.3/Modules/CMakeLanguageInformation.cmake /usr/share/cmake-4.3/Modules/CMakeSystemSpecificInformation.cmake /usr/share/cmake-4.3/Modules/CMakeSystemSpecificInitialize.cmake /usr/share/cmake-4.3/Modules/Compiler/CMakeCommonCompilerMacros.cmake /usr/share/cmake-4.3/Modules/Compiler/GNU-CXX.cmake /usr/share/cmake-4.3/Modules/Compiler/GNU.cmake /usr/share/cmake-4.3/Modules/Internal/CMakeCXXLinkerInformation.cmake /usr/share/cmake-4.3/Modules/Internal/CMakeCommonLinkerInformation.cmake /usr/share/cmake-4.3/Modules/Linker/GNU-CXX.cmake /usr/share/cmake-4.3/Modules/Linker/GNU.cmake /usr/share/cmake-4.3/Modules/Platform/Linker/GNU.cmake /usr/share/cmake-4.3/Modules/Platform/Linker/Linux-GNU-CXX.cmake /usr/share/cmake-4.3/Modules/Platform/Linker/Linux-GNU.cmake /usr/share/cmake-4.3/Modules/Platform/Linux-GNU-CXX.cmake /usr/share/cmake-4.3/Modules/Platform/Linux-GNU.cmake /usr/share/cmake-4.3/Modules/Platform/Linux-Initialize.cmake /usr/share/cmake-4.3/Modules/Platform/Linux.cmake /usr/share/cmake-4.3/Modules/Platform/UnixPaths.cmake CMakeCache.txt CMakeFiles/4.3.4/CMakeCXXCompiler.cmake CMakeFiles/4.3.4/CMakeSystem.cmake
+build build.ninja /home/anider/Projects/lindbg/build/cmake_install.cmake: RERUN_CMAKE | /home/anider/Projects/lindbg/CMakeLists.txt /usr/share/cmake-4.3/Modules/CMakeCInformation.cmake /usr/share/cmake-4.3/Modules/CMakeCXXInformation.cmake /usr/share/cmake-4.3/Modules/CMakeCommonLanguageInclude.cmake /usr/share/cmake-4.3/Modules/CMakeGenericSystem.cmake /usr/share/cmake-4.3/Modules/CMakeInitializeConfigs.cmake /usr/share/cmake-4.3/Modules/CMakeLanguageInformation.cmake /usr/share/cmake-4.3/Modules/CMakeSystemSpecificInformation.cmake /usr/share/cmake-4.3/Modules/CMakeSystemSpecificInitialize.cmake /usr/share/cmake-4.3/Modules/Compiler/CMakeCommonCompilerMacros.cmake /usr/share/cmake-4.3/Modules/Compiler/GNU-C.cmake /usr/share/cmake-4.3/Modules/Compiler/GNU-CXX.cmake /usr/share/cmake-4.3/Modules/Compiler/GNU.cmake /usr/share/cmake-4.3/Modules/Internal/CMakeCLinkerInformation.cmake /usr/share/cmake-4.3/Modules/Internal/CMakeCXXLinkerInformation.cmake /usr/share/cmake-4.3/Modules/Internal/CMakeCommonLinkerInformation.cmake /usr/share/cmake-4.3/Modules/Linker/GNU-C.cmake /usr/share/cmake-4.3/Modules/Linker/GNU-CXX.cmake /usr/share/cmake-4.3/Modules/Linker/GNU.cmake /usr/share/cmake-4.3/Modules/Platform/Linker/GNU.cmake /usr/share/cmake-4.3/Modules/Platform/Linker/Linux-GNU-C.cmake /usr/share/cmake-4.3/Modules/Platform/Linker/Linux-GNU-CXX.cmake /usr/share/cmake-4.3/Modules/Platform/Linker/Linux-GNU.cmake /usr/share/cmake-4.3/Modules/Platform/Linux-GNU-C.cmake /usr/share/cmake-4.3/Modules/Platform/Linux-GNU-CXX.cmake /usr/share/cmake-4.3/Modules/Platform/Linux-GNU.cmake /usr/share/cmake-4.3/Modules/Platform/Linux-Initialize.cmake /usr/share/cmake-4.3/Modules/Platform/Linux.cmake /usr/share/cmake-4.3/Modules/Platform/UnixPaths.cmake CMakeCache.txt CMakeFiles/4.3.4/CMakeCCompiler.cmake CMakeFiles/4.3.4/CMakeCXXCompiler.cmake CMakeFiles/4.3.4/CMakeSystem.cmake
   pool = console
 
 
 #############################################
 # A missing CMake input file is not an error.
 
-build /home/anider/Projects/lindbg/CMakeLists.txt /usr/share/cmake-4.3/Modules/CMakeCXXInformation.cmake /usr/share/cmake-4.3/Modules/CMakeCommonLanguageInclude.cmake /usr/share/cmake-4.3/Modules/CMakeGenericSystem.cmake /usr/share/cmake-4.3/Modules/CMakeInitializeConfigs.cmake /usr/share/cmake-4.3/Modules/CMakeLanguageInformation.cmake /usr/share/cmake-4.3/Modules/CMakeSystemSpecificInformation.cmake /usr/share/cmake-4.3/Modules/CMakeSystemSpecificInitialize.cmake /usr/share/cmake-4.3/Modules/Compiler/CMakeCommonCompilerMacros.cmake /usr/share/cmake-4.3/Modules/Compiler/GNU-CXX.cmake /usr/share/cmake-4.3/Modules/Compiler/GNU.cmake /usr/share/cmake-4.3/Modules/Internal/CMakeCXXLinkerInformation.cmake /usr/share/cmake-4.3/Modules/Internal/CMakeCommonLinkerInformation.cmake /usr/share/cmake-4.3/Modules/Linker/GNU-CXX.cmake /usr/share/cmake-4.3/Modules/Linker/GNU.cmake /usr/share/cmake-4.3/Modules/Platform/Linker/GNU.cmake /usr/share/cmake-4.3/Modules/Platform/Linker/Linux-GNU-CXX.cmake /usr/share/cmake-4.3/Modules/Platform/Linker/Linux-GNU.cmake /usr/share/cmake-4.3/Modules/Platform/Linux-GNU-CXX.cmake /usr/share/cmake-4.3/Modules/Platform/Linux-GNU.cmake /usr/share/cmake-4.3/Modules/Platform/Linux-Initialize.cmake /usr/share/cmake-4.3/Modules/Platform/Linux.cmake /usr/share/cmake-4.3/Modules/Platform/UnixPaths.cmake CMakeCache.txt CMakeFiles/4.3.4/CMakeCXXCompiler.cmake CMakeFiles/4.3.4/CMakeSystem.cmake: phony
+build /home/anider/Projects/lindbg/CMakeLists.txt /usr/share/cmake-4.3/Modules/CMakeCInformation.cmake /usr/share/cmake-4.3/Modules/CMakeCXXInformation.cmake /usr/share/cmake-4.3/Modules/CMakeCommonLanguageInclude.cmake /usr/share/cmake-4.3/Modules/CMakeGenericSystem.cmake /usr/share/cmake-4.3/Modules/CMakeInitializeConfigs.cmake /usr/share/cmake-4.3/Modules/CMakeLanguageInformation.cmake /usr/share/cmake-4.3/Modules/CMakeSystemSpecificInformation.cmake /usr/share/cmake-4.3/Modules/CMakeSystemSpecificInitialize.cmake /usr/share/cmake-4.3/Modules/Compiler/CMakeCommonCompilerMacros.cmake /usr/share/cmake-4.3/Modules/Compiler/GNU-C.cmake /usr/share/cmake-4.3/Modules/Compiler/GNU-CXX.cmake /usr/share/cmake-4.3/Modules/Compiler/GNU.cmake /usr/share/cmake-4.3/Modules/Internal/CMakeCLinkerInformation.cmake /usr/share/cmake-4.3/Modules/Internal/CMakeCXXLinkerInformation.cmake /usr/share/cmake-4.3/Modules/Internal/CMakeCommonLinkerInformation.cmake /usr/share/cmake-4.3/Modules/Linker/GNU-C.cmake /usr/share/cmake-4.3/Modules/Linker/GNU-CXX.cmake /usr/share/cmake-4.3/Modules/Linker/GNU.cmake /usr/share/cmake-4.3/Modules/Platform/Linker/GNU.cmake /usr/share/cmake-4.3/Modules/Platform/Linker/Linux-GNU-C.cmake /usr/share/cmake-4.3/Modules/Platform/Linker/Linux-GNU-CXX.cmake /usr/share/cmake-4.3/Modules/Platform/Linker/Linux-GNU.cmake /usr/share/cmake-4.3/Modules/Platform/Linux-GNU-C.cmake /usr/share/cmake-4.3/Modules/Platform/Linux-GNU-CXX.cmake /usr/share/cmake-4.3/Modules/Platform/Linux-GNU.cmake /usr/share/cmake-4.3/Modules/Platform/Linux-Initialize.cmake /usr/share/cmake-4.3/Modules/Platform/Linux.cmake /usr/share/cmake-4.3/Modules/Platform/UnixPaths.cmake CMakeCache.txt CMakeFiles/4.3.4/CMakeCCompiler.cmake CMakeFiles/4.3.4/CMakeCXXCompiler.cmake CMakeFiles/4.3.4/CMakeSystem.cmake: phony
 
 
 #############################################

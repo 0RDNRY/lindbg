@@ -1,18 +1,25 @@
-#pragma once
+#ifndef MINIDBG_DEBUGGER_HPP
+#define MINIDBG_DEBUGGER_HPP
 
+#include <utility>
 #include <string>
-#include <sys/types.h>
+#include <linux/types.h>
 
-class Debugger {
-public:
-    Debugger();
+namespace lindbg {
+    class debugger {
+    public:
+        debugger (std::string prog_name, pid_t pid)
+            : m_prog_name{std::move(prog_name)}, m_pid{pid} {}
 
-    void run(const std::string& program);
+        void run();
 
-private:
-    pid_t m_pid{};
+    private:
+        void handle_command(const std::string& line);
+        void continue_execution();        
+        
+        std::string m_prog_name;
+        pid_t m_pid;
+    };
+}
 
-    void launch(const std::string& program);
-    void wait_for_signal();
-    void command_loop();
-};
+#endif
