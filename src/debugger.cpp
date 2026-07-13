@@ -1,4 +1,5 @@
 #include "debugger.hpp"
+#include "registers.hpp"
 
 #include <iostream>
 #include <string>
@@ -38,17 +39,10 @@ void Debugger::launch(const std::string& program)
 void Debugger::wait_for_signal()
 {
     int status;
-
     waitpid(m_pid, &status, 0);
 
     if (WIFSTOPPED(status)) {
-
         std::cout << "Debugger attached!\n";
-
-    } else if (WIFEXITED(status)) {
-
-        std::cout << "Program exited.\n";
-
     }
 }
 
@@ -62,8 +56,26 @@ void Debugger::command_loop()
 
         std::getline(std::cin, command);
 
-        if (command == "quit") {
+        if (command == "quit")
             break;
+
+        if (command == "regs") {
+
+            auto regs = Registers::read(m_pid);
+
+            std::cout << std::hex;
+
+            std::cout << "RIP : 0x" << regs.rip << '\n';
+            std::cout << "RSP : 0x" << regs.rsp << '\n';
+            std::cout << "RBP : 0x" << regs.rbp << '\n';
+            std::cout << "RAX : 0x" << regs.rax << '\n';
+            std::cout << "RBX : 0x" << regs.rbx << '\n';
+            std::cout << "RCX : 0x" << regs.rcx << '\n';
+            std::cout << "RDX : 0x" << regs.rdx << '\n';
+
+            std::cout << std::dec;
+
+            continue;
         }
 
         if (command == "continue" || command == "c") {
@@ -77,8 +89,8 @@ void Debugger::command_loop()
             if (WIFEXITED(status)) {
 
                 std::cout << "Program exited.\n";
-
                 break;
+
             }
 
             continue;
