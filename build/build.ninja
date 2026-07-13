@@ -54,6 +54,16 @@ build CMakeFiles/lindbg.dir/src/main.cpp.o: CXX_COMPILER__lindbg_unscanned_ /hom
   TARGET_PDB = lindbg.pdb
   TARGET_SUPPORT_DIR = CMakeFiles/lindbg.dir
 
+build CMakeFiles/lindbg.dir/src/debugger.cpp.o: CXX_COMPILER__lindbg_unscanned_ /home/anider/Projects/lindbg/src/debugger.cpp || cmake_object_order_depends_target_lindbg
+  DEP_FILE = CMakeFiles/lindbg.dir/src/debugger.cpp.o.d
+  FLAGS = -std=c++20
+  INCLUDES = -I/home/anider/Projects/lindbg/include
+  OBJECT_DIR = CMakeFiles/lindbg.dir
+  OBJECT_FILE_DIR = CMakeFiles/lindbg.dir/src
+  TARGET_COMPILE_PDB = CMakeFiles/lindbg.dir/
+  TARGET_PDB = lindbg.pdb
+  TARGET_SUPPORT_DIR = CMakeFiles/lindbg.dir
+
 
 # =============================================================================
 # Link build statements for EXECUTABLE target lindbg
@@ -62,7 +72,7 @@ build CMakeFiles/lindbg.dir/src/main.cpp.o: CXX_COMPILER__lindbg_unscanned_ /hom
 #############################################
 # Link the executable lindbg
 
-build lindbg: CXX_EXECUTABLE_LINKER__lindbg_ CMakeFiles/lindbg.dir/src/main.cpp.o
+build lindbg: CXX_EXECUTABLE_LINKER__lindbg_ CMakeFiles/lindbg.dir/src/main.cpp.o CMakeFiles/lindbg.dir/src/debugger.cpp.o
   DEP_FILE = CMakeFiles/lindbg.dir/link.d
   LINK_FLAGS = -Wl,--dependency-file=CMakeFiles/lindbg.dir/link.d
   OBJECT_DIR = CMakeFiles/lindbg.dir
