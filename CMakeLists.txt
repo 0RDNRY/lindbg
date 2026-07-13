@@ -12,3 +12,7 @@ add_executable(lindbg
 )
 
 target_include_directories(lindbg PRIVATE include)
+
+add_executable(hello
+    examples/hello.cpp
+)
