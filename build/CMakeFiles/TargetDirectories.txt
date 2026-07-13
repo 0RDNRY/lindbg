@@ -1,0 +1,3 @@
+/home/anider/Projects/lindbg/build/CMakeFiles/lindbg.dir
+/home/anider/Projects/lindbg/build/CMakeFiles/edit_cache.dir
+/home/anider/Projects/lindbg/build/CMakeFiles/rebuild_cache.dir
