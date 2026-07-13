@@ -11,4 +11,8 @@ public:
 
 private:
     pid_t m_pid{};
+
+    void launch(const std::string& program);
+    void wait_for_signal();
+    void command_loop();
 };
